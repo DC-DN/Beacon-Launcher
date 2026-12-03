@@ -1,0 +1,366 @@
+﻿Ağ|Network
+Sunucu|Server
+Sunucu ayarları|Server settings
+Sandbox ve mod ayarları|Sandbox and mod settings
+Modlar|Mods
+Dosyalar|Files
+Yönetim|Administration
+Konsol|Console
+Kur / Güncelle|Install / Update
+Başlat|Start
+Kaydet ve durdur|Save and stop
+Launcher tercihlerini kaydet|Save launcher preferences
+Sunucu bağlantı bilgileri|Server connection details
+Adresi kopyala|Copy address
+IP’yi kopyala|Copy IP
+Dış IP’yi kopyala|Copy public IP
+Oyun portu|Game port
+Doğrudan port|Direct port
+Oyun portunu panoya kopyalar|Copies the game port
+Doğrudan bağlantı portunu panoya kopyalar|Copies the direct connection port
+Dış IP’yi öğren|Get public IP
+Oyuncu erişimi|Player access
+Sunucuya giriş şifresi|Server join password
+Şifreyi göster|Show password
+Şifreyi kaydet|Save password
+Kurulum tercihleri|Installation preferences
+Sunucu dosyalarının konumu|Server files location
+Klasör seç|Choose folder
+Sunucu klasörünü aç|Open server folder
+Zomboid veri klasörünü aç|Open Zomboid data folder
+Sunucu profil adı  •  harf, rakam, _ ve -|Server profile name  •  letters, numbers, _ and -
+Steam dalı  •  kararlı sürüm için boş bırak, Build 41 için legacy41|Steam branch  •  leave blank for stable, use legacy41 for Build 41
+Java azami bellek  •  GB|Maximum Java memory  •  GB
+İlk çalıştırma|First launch
+Kurulumdan sonra Başlat’a bas. İlk açılışta yönetici parolası istenirse Konsol’da parolayı gir ve onayla.|Click Start after installation. If asked on first launch, enter and confirm the administrator password in Console.
+Profil dosyaları|Profile files
+Diskten yükle|Load from disk
+Ayarları kaydet|Save settings
+Profil dosyalarını aç|Open profile files
+Liste ve ham INI aynı dosyayı düzenler. Kaydetmeden önce kullanmak istediğin görünümü seç. Modlara ait üç alan Modlar sekmesinden kaydedilir.|The list and raw INI edit the same file. Choose the view to save from. The Mods page saves the three mod-related fields.
+Ayar listesi|Settings list
+Ham INI|Raw INI
+Ayar|Setting
+Değer|Value
+Açıklama|Description
+Modları kaydet|Save mods
+Workshop kimliği veya bağlantısı  •  toplu arama için virgülle ayır|Workshop ID or link  •  separate multiple entries with commas
+Workshop’ta bul|Search Workshop
+Seçili öğeyi kaldır|Remove selected item
+Steam’de aç|Open in Steam
+Adları yenile|Refresh names
+Mod dosyalarını aç|Open mod files
+Etkin mod kimlikleri  •  yükleme sırası|Active mod IDs  •  load order
+Etkin mod kimlikleri|Active mod IDs
+Yükleme sırasını otomatik düzenle|Auto-sort load order
+Modları kontrol et ve güncelle|Check and update mods
+Haritalar  •  yükleme sırası|Maps  •  load order
+Workshop dosyalarını aç|Open Workshop files
+Yerel mod klasörü|Local mods folder
+Sunucu Workshop öğelerini başlarken indirir. Workshop güncellemeleri düzenlenmiş dosyaların üstüne yazabilir. Bir modun yerel kopyasını kullanırken oyuncuların mod içeriği sunucuyla eşleşmelidir.|The server downloads Workshop items at startup. Updates may overwrite edited files. Players must use matching mod files when the server uses a local copy.
+Statik IP|Static IP
+Statik IP ile başlat|Start with static IP
+Statik IP olmadan · Tünel|Without static IP · Tunnel
+Launcher Windows güvenlik duvarı iznini ve modem UPnP eşlemesini ayarlamayı dener. Windows ilk izin için yönetici onayı isteyebilir.|The launcher attempts to configure Windows Firewall and router UPnP. Windows may request administrator approval the first time.
+UDP port yönlendirme|UDP port forwarding
+Portlar profilin DefaultPort ve UDPPort ayarlarından okunur. Varsayılan değerler 16261 ve 16262. Modemde UPnP açık olmalı. CGNAT veya çift NAT varsa modem eşlemesi tek başına internet erişimi sağlamayabilir.|Ports are read from DefaultPort and UDPPort. The defaults are 16261 and 16262. Enable UPnP on your router. With CGNAT or double NAT, router mapping alone may not provide internet access.
+Sunucu başlarken UPnP eşlemesi oluştur|Create UPnP mappings on startup
+UPnP ile portları aç|Open ports with UPnP
+UPnP eşlemelerini kaldır|Remove UPnP mappings
+Windows güvenlik duvarına izin ekle|Allow in Windows Firewall
+Güvenlik duvarı düğmesi Windows yönetici onayı ister. Oyuncular oyun içindeki sunucu listesine WAN adresini ve oyun portunu ekleyebilir. Aynı ağdaki oyuncular yerel adresi kullanabilir.|Windows asks for administrator approval. Players can add the WAN address and game port in the game server list. Players on the same network can use the local address.
+Gizli giriş|Hide input
+Gönder|Send
+Sandbox ayarlarını kaydet|Save Sandbox settings
+Ayar listesi / Ham Lua|Settings list / Raw Lua
+Profil klasörünü aç|Open profile folder
+Oyun ayarları|Game settings
+Mod ayarları|Mod settings
+Modlar, sunucu ayarlarını SandboxVars dosyasına yazdıktan sonra burada görünür.|Mod settings appear here once the mod writes them to the server's SandboxVars file.
+Ayar veya açıklama ara|Search settings or descriptions
+Tüm gruplar|All groups
+Tüm gruplar  ⌄|All groups  ⌄
+Profilin Sandbox dosyası henüz oluşmadı.|The profile's Sandbox file has not been created yet.
+Bu Lua biçimi için Ham Lua görünümünü kullan.|Use Raw Lua for this file format.
+Ham Lua • |Raw Lua • 
+ ayar| settings
+Sandbox ayarları kaydedildi.|Sandbox settings saved.
+Sandbox dosyasında açıklama yok.|No description in the Sandbox file.
+Profil dosyasında açıklama yok.|No description in the profile file.
+Açık|On
+Kapalı|Off
+Ad|Name
+Tür|Type
+Boyut|Size
+Klasör|Folder
+Dosya|File
+Sunucu kurulumu|Server installation
+Yerel modlar|Local mods
+Üst klasör|Parent folder
+Yenile|Refresh
+Klasörü Gezginde aç|Open folder in Explorer
+Seçileni Gezginde göster|Show selection in Explorer
+Seçileni aç|Open selection
+Dosya, mod adı veya Workshop kimliği ara|Search files, mod names, or Workshop IDs
+  •  Klasör henüz mevcut değil|  •  Folder does not exist yet
+Sunucu çalışırken dosya salt okunur açılır.|The file opens read-only while the server is running.
+Kaydet|Save
+Kapat|Close
+Kaydedilmemiş değişiklikleri bırakıp kapatılsın mı?|Discard unsaved changes and close?
+Sunucu kayıtları|Server saves
+Kayıt seç|Select save
+Kayıt seç  ⌄|Select save  ⌄
+Kayıt: |Save: 
+Yeni kayıt|New save
+Kaydı sil|Delete save
+Yeni sunucu kaydı|New server save
+Kayıt adı • harf, rakam, _ ve -|Save name • letters, numbers, _ and -
+Kaydı ekle|Add save
+Bir kayıt seç veya yeni kayıt ekle.|Select a save or add a new one.
+Dünya kaydı mevcut.|World save exists.
+Yeni dünya ilk başlatmada oluşturulur.|A new world will be created on first launch.
+Bu adla zaten bir kayıt var.|A save with this name already exists.
+Sunucu kaydını sil|Delete server save
+ dünyası, karakter kayıtları ve sunucu veritabanı aktif konumdan kaldırılacak. Dosyalar yedek klasörüne taşınacak. Profil ayarları kalır. Devam edilsin mi?|: the world, character saves, and server database will be moved to a backup folder. Profile settings are kept. Continue?
+Dünya kaldırıldı. Yedek: |World removed. Backup: 
+ dünyasında oyunun yerleşik Soft Reset işlemi çalıştırılacak. Yapılar korunur, yerdeki ve kaplardaki eşyalar, cesetler ve zombiler temizlenebilir. Oyun saati ve bazı dünya verileri sıfırlanır. Önce yedek alınacak.|: the game's Soft Reset will preserve structures but can clear items on the ground and in containers, corpses, and zombies. It resets game time and some world data. A backup will be created first.
+Oyun Soft Reset işleminin tamamlandığını bildirdi.|The game reported that Soft Reset completed.
+Soft Reset öncesi yedek alınıyor: |Creating a pre-reset backup: 
+Soft Reset öncesi yedek: |Pre-reset backup: 
+Soft Reset tamamlandığı doğrulanamadı. Konsol günlüğünü kontrol et.|Soft Reset completion could not be verified. Check the console log.
+Soft Reset için mevcut bir dünya kaydı gerekli.|Soft Reset requires an existing world save.
+Bu başlangıç betiğine Soft Reset parametresi eklenemedi.|Could not add the Soft Reset flag to this startup script.
+Oyuncu yetkileri|Player permissions
+Seçili sunucu profiline daha önce bağlanan oyuncuların oyun kullanıcı adları.|Game usernames of players who have connected to the selected server profile.
+Oyuncu seç  ⌄|Select player  ⌄
+Admin yap|Make admin
+Oyuncuları yenile|Refresh players
+Oyuncu geçmişi okunuyor…|Reading player history…
+Oyuncu geçmişi okunamadı: |Could not read player history: 
+Bu profilde bağlantı geçmişi olan oyuncu bulunamadı.|No players with connection history found for this profile.
+ oyuncu • Yetki vermek için sunucu açık olmalı.| players • Start the server to grant permissions.
+ için admin komutu gönderildi. Sunucu kaydı doğrulanıyor…|: admin command sent. Verifying the server record…
+ artık admin.| is now an admin.
+Komut gönderildi. Yetki veritabanından doğrulanamadı. Konsol çıktısını kontrol et.|Command sent. The role could not be verified in the database. Check the console.
+Çevrimdışı|Offline
+Çevrimiçi|Online
+Başlatılıyor|Starting
+Kapatılıyor|Stopping
+Sunucu durdu|Server stopped
+Sunucu kurulumu gerekli|Server installation required
+İşlem sürüyor…|Working…
+Oyun bağlantı kabul etmeye hazır|The game is ready for connections
+Oyun hazırlanıyor • ayrıntılar Konsol’da|The game is starting • see Console for details
+Dünya kaydediliyor ve sunucu kapatılıyor|Saving the world and stopping the server
+30 saniyeyi aştı • Konsol’u kontrol et|More than 30 seconds elapsed • check Console
+Konsolda yeni yönetici parolasını gir|Enter a new administrator password in Console
+Konsolda yönetici parolasını onayla|Confirm the administrator password in Console
+Kaydetme ve kapanış komutu gönderildi.|Save and shutdown command sent.
+Sunucu işlemi sona erdi. Çıkış kodu |Server process exited with code 
+Sunucu başlatılıyor. İlk açılışta yönetici parolası istenebilir.|Starting the server. The game may request an administrator password on first launch.
+Sunucu 30 saniye sonra hâlâ çalışıyor. Kapanış durumunu yukarıdaki oyun çıktısından kontrol et.|The server is still running after 30 seconds. Check the game output above.
+Sunucu hazır olana kadar quit gönderilemez. Parola istemini kontrol et.|You can send quit once the server is ready. Check the password prompt.
+Önce sunucuyu kur.|Install the server first.
+Önce Sunucu sayfasından sunucuyu kur.|Install the server from the Server page first.
+Profil ilk açılışta oluşur.|The profile is created on first launch.
+Şifre yok|No password
+Şifre etkin|Password enabled
+Şifre kaldırıldı.|Password removed.
+Şifre kaydedildi.|Password saved.
+Şifre dışarıdan değişti. Güncel değer yüklendi.|The password changed outside Knox. The current value was loaded.
+Yerel ağ   |Local network   
+İnternet   |Internet   
+Dış IP sorgulanmadı|Public IP not requested
+IP bulunamadı|IP not found
+Profil portları okunamadı|Could not read profile ports
+Panoya kopyalandı|Copied to clipboard
+Playit tüneli|Playit tunnel
+1. Playit’i aç ve hesabına bağla. Panelde Project Zomboid tüneli oluşturup yerel portu atanan dış oyun portuyla aynı yap.|1. Open Playit and link your account. Create a Project Zomboid tunnel and set the local port to match the assigned public game port.
+2. Playit’teki sayısal IPv4:port adresi|2. Numeric IPv4:port address from Playit
+Playit’i indir ve aç|Download and open Playit
+Playit panelini aç|Open Playit dashboard
+Tünelle başlat|Start with tunnel
+Tünel adresini kopyala|Copy tunnel address
+Oyuncular kopyalanan adresle katılır. Oyundaki Use Steam Relay seçeneğini kapalı tutun.|Players join using the copied address. Keep Use Steam Relay turned off in the game.
+Playit uygulaması hazırlanıyor…|Preparing Playit…
+Playit açıldı. İlk kurulumda Playit penceresindeki hesap bağlantısını tamamla.|Playit is open. Complete account linking in the Playit window on first setup.
+Playit başlatılamadı.|Could not start Playit.
+Playit indirmesinin doğrulaması başarısız.|Playit download verification failed.
+Playit panelindeki sayısal IPv4:port adresini gir. İkinci port için bir sonraki port kullanılacak.|Enter the numeric IPv4:port from the Playit dashboard. The second port is the next port number.
+Sunucu Playit portlarıyla başlatıldı • |Server started with Playit ports • 
+Windows güvenlik duvarı: |Windows Firewall: 
+Modem sorgulanıyor…|Checking router…
+UPnP eşleme tablosu alınamadı. Modeminde UPnP açık olmalı.|Could not read UPnP mappings. Check that UPnP is enabled on the router.
+ eşlendi| mapped
+ kaldırıldı| removed
+ başka bir eşlemeyle çakışıyor| conflicts with an existing mapping
+ için bu profile ait eşleme bulunamadı| has no mapping owned by this profile
+ başarısız (| failed (
+Yerel adres |Local address 
+  ‖  Modem WAN adresi |  ‖  Router WAN address 
+Windows güvenlik duvarı kuralı eklenemedi.|Could not add the Windows Firewall rule.
+Windows gelen UDP izni eklendi • |Windows inbound UDP rule added • 
+Steam Workshop sonuçları|Steam Workshop results
+Tüm bulunan modüller seçili. İstemediğin modüllerin işaretini sağdaki Düzenle düğmesinden kaldırabilirsin.|All detected modules are selected. Use Edit to deselect any you do not want.
+Ekle|Add
+Workshop öğesi|Workshop item
+Workshop öğesi: |Workshop items: 
+   •   Benzersiz etkin mod kimliği: |   •   Unique active mod IDs: 
+ Workshop öğesi| Workshop items
+Açıklamada kimlik yok|No ID in the description
+ seçili • Düzenle| selected • Edit
+Seçilenleri listeye ekle|Add selected
+Vazgeç|Cancel
+Seçimi uygula|Apply selection
+Öğe seçilmedi.|No items selected.
+Seçilen öğeler listeye eklendi. Uygulamak için Modları kaydet’e bas.|Selected items added. Click Save mods to apply.
+Profilde Workshop öğesi yok.|This profile has no Workshop items.
+Workshop öğesi kaldırıldı. İlgili etkin mod kimliklerini aşağıdaki listeden düzenle ve kaydet.|Workshop item removed. Update the active mod IDs below and save.
+Bu Workshop öğesi henüz sunucuya indirilmedi.|This Workshop item has not been downloaded to the server yet.
+Steam Workshop sorgulanıyor…|Querying Steam Workshop…
+Steam Workshop yanıtı okunamadı.|Could not read the Steam Workshop response.
+Workshop kimliği veya bağlantısı gir.|Enter a Workshop ID or link.
+Geçersiz Workshop kimliği veya bağlantısı: |Invalid Workshop ID or link: 
+Bu kimliklerle erişilebilir bir Project Zomboid Workshop modu bulunamadı.|No accessible Project Zomboid Workshop items found for these IDs.
+Bulunamadı: |Not found: 
+ öğenin adı alınamadı.| item names could not be retrieved.
+Mod ve harita sırası kaydedildi.|Mod and map order saved.
+Mod yükleme sırası|Mod load order
+Okunabilen kurallara göre sıra değişmedi.|The order did not change under the available rules.
+Yükleme sırası düzenlendi. Uygulamak için Modları kaydet’e bas.|Load order updated. Click Save mods to apply.
+ uyarı (Konsol)| warnings (Console)
+Tüm uyarılar Konsol sekmesinde.|See all warnings in Console.
+Çakışan sıralama kuralları: |Conflicting load order rules: 
+ için mod.info bulunamadı.|: mod.info not found.
+ için eksik bağımlılık: | requires missing mod: 
+ ile uyumsuz olarak işaretlendi: | is marked as incompatible with: 
+Steam Workshop sürümleri kontrol ediliyor…|Checking Steam Workshop versions…
+Kayıtlı profilde Workshop öğesi yok.|The saved profile has no Workshop items.
+Workshop sürümü doğrulanamadı: |Could not verify Workshop version: 
+ öğe doğrulanamadı| items could not be verified
+ Workshop öğesi güncel| Workshop items are up to date
+ Workshop öğesi güncelleniyor| Workshop items are being updated
+Bekleyen Workshop öğesi: |Pending Workshop item: 
+Workshop aşaması tamamlandı. Sunucu kaydedilerek kapatılıyor.|Workshop phase completed. Saving and stopping the server.
+ Workshop güncellemesi doğrulandı.| Workshop updates verified.
+Güncelleme doğrulanamadı: |Could not verify update: 
+Workshop güncellemesi tamamlandı mı kontrol edilemedi. Steam kayıt dosyası okunamadı.|Could not verify the Workshop update because the Steam manifest could not be read.
+Workshop kontrolü veya güncellemesi tamamlanamadı.|The Workshop check or update did not complete.
+SteamCMD indiriliyor…|Downloading SteamCMD…
+Sunucu dosyaları hazır. Sunucu sekmesinden Başlat'a bas.|Server files are ready. Click Start on the Server page.
+SteamCMD kurulumu tamamlamadı (çıkış kodu |SteamCMD did not complete installation (exit code 
+Konsol çıktısını kontrol et.|Check the console output.
+SteamCMD uygulama yapılandırmasını alamadı. Uygulama bilgisi yenilenerek tekrar denenecek (|SteamCMD could not get the app configuration. Refreshing app information and retrying (
+Kapatmadan önce işlemin bitmesini bekle ve çalışan sunucuyu durdur.|Wait for the current task to finish and stop the server before closing.
+Geçerli bir sunucu profil adı gir.|Enter a valid server profile name.
+Bir alt klasör seç.|Choose a subfolder.
+Sunucu klasörü için tam bir Windows yolu seç.|Choose a full Windows path for the server folder.
+Steam dalının teknik adını gir.|Enter the Steam branch identifier.
+Java belleği için 2–512 arasında bir GB değeri gir.|Enter a Java memory limit of 2–512 GB.
+Dedicated server dosyalarının konumunu seç|Choose the dedicated server files location
+Bu profil henüz oluşmadı. Sunucuyu bir kez başlat ve kapat.|This profile does not exist yet. Start and stop the server once.
+Önce bu profilin dosyalarını diskten yükle.|Load this profile from disk first.
+Profil dosyaları dışarıdan değişti. Kaydetmeden önce diskten yeniden yükle.|The profile changed outside Knox. Reload it before saving.
+Profil ayarları kaydedildi.|Profile settings saved.
+WorkshopItems, Mods ve Map değerlerini Modlar sekmesinden değiştir.|Edit WorkshopItems, Mods, and Map on the Mods page.
+Ayar değeri tek satır olmalı.|The setting value must fit on one line.
+Önce bu profilin Sandbox dosyasını diskten yükle.|Load this profile's Sandbox file from disk first.
+Sandbox dosyası dışarıdan değişti. Diskten yeniden yükle.|The Sandbox file changed outside Knox. Reload it from disk.
+ için geçerli bir Lua değeri gir.|: enter a valid Lua value.
+En az bir harita adı gir.|Enter at least one map name.
+Önce etkin mod listesine mod ekle.|Add mods to the active list first.
+Sıralama sırasında mod listesi değişti. Düğmeye tekrar bas.|The mod list changed during sorting. Click the button again.
+Önce değişen Workshop listesini Modları kaydet ile profile uygula.|Click Save mods to apply the changed Workshop list first.
+Kontrol sırasında profil değişti. Tekrar dene.|The profile changed during the check. Try again.
+DefaultPort ve UDPPort için birbirinden farklı 1–65535 arası değerler gir.|Enter two different values from 1–65535 for DefaultPort and UDPPort.
+IPv4 ağ geçidi bulunamadı.|No IPv4 gateway found.
+Geçerli bir dış IPv4 adresi alınamadı.|Could not obtain a valid public IPv4 address.
+Şifrenin başında veya sonunda boşluk ya da kontrol karakteri kullanma.|Passwords cannot contain control characters or start or end with whitespace.
+Profil dosyasını yüklemek için sunucuyu bir kez başlatıp durdur veya Sunucu sayfasını yeniden aç.|Start and stop the server once, or reopen the Server page to load the profile.
+Oyuncuların doğrudan UDP bağlantısı için kullanılan ikinci sunucu portu.|Second server port, used for direct player UDP connections.
+Oyuncuların sunucuyu eklerken girdiği ana bağlantı portu.|Main port players enter when adding the server.
+Sunucu aşırı yük altındayken yeni oyuncu bağlantılarını reddeder.|Rejects new connections while the server is under heavy load.
+Oyuncuların sunucuya katılmak için girdiği ortak şifre. Boş bırakılırsa giriş şifresi istenmez.|Shared password required to join the server. Leave blank for no password.
+Önce Sunucu sayfasında kurulum klasörünü seç.|Choose an installation folder on the Server page first.
+Bu konum şu anda mevcut değil.|This location does not currently exist.
+Yerleşik düzenleyici en fazla 2 MB açar. Bu dosyayı Gezginde gösterebilirsin.|The built-in editor opens files up to 2 MB. You can show this file in Explorer.
+Bu dosya UTF-8 veya BOM’lu UTF-16 metni olarak okunamadı.|This file could not be read as UTF-8 or UTF-16 with a BOM.
+Bu dosya metin düzenleyicide açılamıyor.|This file cannot be opened in the text editor.
+Dosya dışarıdan değişti. Kapatıp yeniden aç.|The file changed outside Knox. Close and reopen it.
+Bu oyuncu adı konsol komutuyla güvenli biçimde gönderilemiyor.|This username cannot be sent safely as a console command.
+SQLite dosyası salt okunur açılamadı.|Could not open the SQLite file read-only.
+Oyuncu tablosu okunamadı.|Could not read the player table.
+Oyuncu veritabanı okunamadı (SQLite |Could not read the player database (SQLite 
+Bağlantı niteliğindeki dosya veya klasör işlenemedi: |Could not process linked file or folder: 
+Oyun normal sunucu başlangıcı bildirdi; Soft Reset tamamlanmış sayılmadı.|The game reported a normal startup. Soft Reset completion was not confirmed.
+Knox Launcher zaten açık.|Knox Launcher is already open.
+Dil değişikliği launcher yeniden açıldığında uygulanacak.|The language will change the next time Knox opens.
+Genel|General
+Mod adı, Mod ID, Workshop kimliği veya bağlantısı|Mod name, mod ID, Workshop ID, or link
+Ara|Search
+Mod adı veya kimliği gir.|Enter a mod name or ID.
+Aramaya uyan Workshop öğesi bulunamadı.|No matching Workshop items were found.
+Mod ara|Find mods
+Mod adı veya kimliği yaz|Type a mod name or ID
+Listede|In list
+Kimlikle ekle|Add by ID
+Workshop’tan ekle|Add from Workshop
+Koleksiyondan ekle|Add from collection
+Steam Workshop koleksiyon bağlantısı|Steam Workshop collection link
+Koleksiyonu getir|Load collection
+Tek bir Steam Workshop koleksiyon bağlantısı gir.|Enter one Steam Workshop collection link.
+Steam koleksiyonu okunuyor…|Reading Steam collection…
+Koleksiyon boş, erişilemiyor veya bir koleksiyon bağlantısı değil.|The collection is empty, unavailable, or the link is not a collection.
+Koleksiyonda erişilebilir Project Zomboid modu bulunamadı.|No accessible Project Zomboid mods were found in the collection.
+Mod profilleri|Mod profiles
+Mod profili seç|Select mod profile
+Listeyi profil olarak kaydet|Save list as profile
+Profil adı için harf, rakam, boşluk, _ veya - kullan.|Use letters, numbers, spaces, _ or - in the profile name.
+Mod profili okunamadı.|Could not read the mod profile.
+Henüz mod profili yok. Mevcut listeyi profil olarak kaydet.|No mod profiles yet. Save the current list as a profile.
+Listedeki kaydedilmemiş değişikliklerin yerine seçili profil yüklensin mi?|Replace the unsaved changes in the list with the selected profile?
+Uygulamak için Modları kaydet’e bas.|Click Save mods to apply.
+Mod profili kaydet|Save mod profile
+Mod profili adı|Mod profile name
+Bu adla bir mod profili var. Üzerine yazılsın mı?|A mod profile already has this name. Replace it?
+Mod profili kaydedildi.|Mod profile saved.
+Yeni boş profil|New blank profile
+Bu adla bir mod profili zaten var.|A mod profile already has this name.
+Soft Reset başarısız|Soft Reset failed
+Ayrıntılar ve yedek konumu Konsolda.|See Console for details and the backup location.
+Soft Reset hata verdi. Oyun işleminin kapanması bekleniyor.|Soft Reset failed. Waiting for the game process to exit.
+Takılı Soft Reset işlemi kapatılamadı. Görev Yöneticisini kontrol et.|Could not stop the stalled Soft Reset process. Check Task Manager.
+Ekli modlarda ara • mod adı veya Workshop ID|Search added mods • mod name or Workshop ID
+Mod ekle|Add mod
+Sunucudan at|Kick player
+Oyuncuyu banla|Ban player
+Yukarıdaki listeden oyuncu seç. Atılan oyuncu tekrar bağlanabilir; banlanan hesap bağlanamaz. İşlemler için sunucu açık olmalı.|Select a player above. Kicked players can reconnect; banned accounts cannot. The server must be online.
+ oyuncu • Yönetim işlemleri için sunucu açık olmalı.| players • The server must be online for management actions.
+Bu oyuncunun sunucuya girişini banlamak istiyor musun?|Do you want to ban this player from joining the server?
+Ban komutu gönderildi. Sonucu Konsol’dan kontrol et.|Ban command sent. Check Console for the result.
+Sunucudan atma komutu gönderildi. Sonucu Konsol’dan kontrol et.|Kick command sent. Check Console for the result.
+Banlanan oyuncular|Banned players
+Banı kaldır|Unban player
+Ban listesini yenile|Refresh ban list
+Banlanan oyuncu yok.|No banned players.
+ banlı oyuncu| banned players
+Oyuncunun banı kaldırıldı.|Player ban removed.
+Ban kaldırma doğrulanamadı. Konsol çıktısını kontrol et.|Could not confirm ban removal. Check Console.
+Launcher güncellemeleri|Launcher updates
+Güncelle ve yeniden başlat|Update and restart
+Kaydedilmemiş düzenlemelerin varsa önce kaydet. Güncelleme için yeniden başlatılsın mı?|Save any pending edits first. Restart to install the update?
+Yeni launcher sürümü indiriliyor…|Downloading new launcher version…
+Güncelleme hazır. Launcher kapanırken otomatik kurulacak.|Update ready. It will install automatically when the launcher closes.
+Güncelleme kontrolü tamamlanamadı. Daha sonra tekrar denenecek.|Update check could not finish. It will retry later.
+Yeni sürüm mevcut: v{0}. Şimdi güncellemek ister misiniz? Launcher yeniden başlatılacak.|Version v{0} is available. Would you like to update now? The launcher will restart.
+Launcher güncellemesi|Launcher update
+Güncelleme tamamlanamadı. Mevcut sürümü kullanmaya devam edebilirsiniz.|The update could not be completed. You can continue using the current version.
+ZombieBuddy sunucu desteği hazırlanıyor…|Preparing ZombieBuddy dedicated server support…
+ZombieBuddy 2.3.4 etkin. İstemci Java bileşenleri atlanır; yeni Java modları için Konsol'da güven onayı gerekir.|ZombieBuddy 2.3.4 enabled. Client Java components are skipped; new Java mods require approval in Console.
+Java mod güven onayı bekleniyor. Konsol'a y veya n yaz.|Waiting for Java mod approval. Enter y or n in Console.
+Aynı mod alanı hem diskte hem burada değişti. Değişikliklerin korunuyor; çakışan alan: |The same mod field changed both on disk and in the editor. Your edits are retained; conflicting field: 
+Adminliği kaldır|Remove admin
+Oyuncu yetki bilgisi okunamadı.|Could not read player role information.
+ için adminliği kaldırma komutu gönderildi. Sunucu kaydı doğrulanıyor…|: admin removal command sent. Verifying the server record…
+ artık normal oyuncu; admin yetkisi kaldırıldı.| is now a regular player; admin access has been removed.
+Profil dosyası dışarıdan değişti. Kayıtlı ayarlar yeniden yüklensin mi? Yeniden yüklenen sunucu ve mod alanlarındaki kaydedilmemiş değişiklikler silinir. Hayır dersen düzenlemelerin korunur.|The profile file changed externally. Reload saved settings? Unsaved changes in the reloaded server and mod fields will be discarded. Choose No to keep your edits.

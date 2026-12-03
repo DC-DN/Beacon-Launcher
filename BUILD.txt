@@ -1,0 +1,46 @@
+BUILD KNOX LAUNCHER 1.61 FROM SOURCE
+
+Requirements
+- Windows x64 (WinForms and Windows-specific APIs).
+- Windows PowerShell 5.1 or PowerShell 7.
+- .NET Framework 4.8 installed, including the framework C# compiler at
+  %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe.
+- JDK 17 or newer, including javac.exe and jar.exe. A JRE alone is insufficient.
+  Official Eclipse Temurin downloads: https://adoptium.net/temurin/releases/?version=17
+
+Steps
+1. Download the repository ZIP from Code > Download ZIP, or clone the repository.
+2. Extract it and open PowerShell in the directory containing build.ps1.
+3. Set JAVA_HOME to your JDK installation, or supply it explicitly:
+   .\build.ps1 -JdkHome 'C:\path\to\jdk-17'
+   If a downloaded script is blocked, inspect it first, then use
+   Unblock-File .\build.ps1. Do not disable system-wide execution restrictions.
+4. Run .\outputs\KnoxLauncher-1.61.exe.
+
+The script compiles ServerCompatibility.java, packages our compatibility agent,
+and embeds it together with the translations and icon into the C# executable.
+No precompiled launcher or compatibility JAR is needed. Building does not require
+Steam, Project Zomboid, a Steam account, an API key, or a network connection after
+the compiler tools have been installed. Game files are not part of this repository.
+
+Automated checks (Windows)
+$p = Start-Process .\outputs\KnoxLauncher-1.61.exe -ArgumentList '--self-test' -Wait -PassThru
+$p.ExitCode
+Expected exit code: 0. These checks do not establish two-player gameplay compatibility
+or replace a security audit. Do not run a real server as part of this check.
+
+Packaging
+Compress-Archive -LiteralPath .\outputs\KnoxLauncher-1.61.exe, .\README.tr.txt, .\README.en.txt -DestinationPath .\outputs\KnoxLauncher-1.61-Windows-x64.zip
+
+Release correspondence
+The C# and Java sources are the v1.61 application sources. The public build script
+rebuilds the Java helper instead of using the maintainer's precompiled resource.
+This is not a bit-for-bit reproducible build: compiler versions, assembly metadata,
+and JAR timestamps can change binary hashes. RELEASE-CHECKSUMS.txt identifies the
+distributed release binary; a local build is not expected to have that hash.
+
+TURKCE
+Windows x64, .NET Framework 4.8 ve JDK 17 veya ustu gereklidir.
+PowerShell'de kaynak klasorunden build.ps1 calistirilir; -JdkHome ile JDK yolu verilir.
+EXE outputs klasorune yazilir. Java yardimcisi da kaynak kodundan derlenir.
+README.tr.txt kullanim kilavuzudur. Kaynaklardan derleme icin oyun dosyalari gerekmez.

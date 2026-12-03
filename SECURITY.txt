@@ -1,0 +1,74 @@
+KNOX LAUNCHER 1.61 — TRANSPARENCY NOTES
+
+What to review
+Launcher.cs: UI, SteamCMD installation, server process, profile editing, console,
+UPnP/firewall actions, external-IP lookup and self-tests.
+LauncherUpdates.cs: startup release checks, download validation and updater.
+HostModes.cs: optional Playit installation and network setup.
+ZombieBuddyServer.cs / ServerCompatibility.java: dedicated-server Java support.
+AdminPage.cs: read-only SQLite queries and server-console administration commands.
+FilesPage.cs / WorldSaves.cs: local file editing and save management.
+Workshop*.cs / CollectionImport.cs / ModSearch.cs: Workshop integration.
+
+Network activity
+- api.github.com/repos/DC-DN/Knox-Launcher/releases/latest: update check at startup.
+  The launcher asks before installing a newer release, checks the ZIP digest from
+  GitHub, stages the update and restarts. Review the repository and release assets
+  you are trusting; checksum verification is not an independent security audit.
+- Valve SteamCMD download: steamcdn-a.akamaihd.net/client/installer/steamcmd.zip.
+  SteamCMD then contacts Steam services to install/update the dedicated server.
+- api.steampowered.com and steamcommunity.com: Workshop metadata, search and
+  collections. Workshop IDs/search terms are sent to those services. Preview images
+  are requested from allowed Steam image hosts. The game downloads Workshop files.
+- api.ipify.org: public IP lookup when requested by the hosting UI.
+- github.com/playit-cloud/playit-agent: optional pinned Playit agent download;
+  SHA-256 is checked. Playit account/tunnel setup opens playit.gg. Its network
+  connections are governed by that separate application's behavior.
+- github.com/zed-0xff/ZombieBuddy: pinned ZombieBuddy 2.3.4 download when required
+  and not already available locally with the expected SHA-256.
+- Local router UPnP requests when using automatic port mapping.
+
+Local data and permissions
+- Preferences/runtime/cache files are stored under %LOCALAPPDATA%\KnoxLauncher.
+- Server profiles, saves and account databases are under the user's Zomboid
+  directory; installed server and Workshop files are in the selected server folder.
+- Password settings are game configuration data; hiding the UI text does not
+  encrypt the underlying server configuration. Do not upload these files publicly.
+- File editing/save deletion modifies the selected local files. The launcher can
+  start/stop SteamCMD, Java/the dedicated server and the optional tunnel agent.
+- Firewall rules may request Windows administrator approval. UPnP or tunnel
+  hosting can make a server reachable from outside the local network.
+- Player administration sends commands to the running server and reads SQLite
+  records to verify supported operations.
+
+Java mods
+The repository contains the source of our small compatibility agent, not the
+ZombieBuddy runtime or game code. The agent corrects ZombieBuddy 2.3.4's nested
+class lookup in memory so it can detect the dedicated server and skip client-only
+Java components. The original downloaded JAR is not patched on disk. The launch
+configuration keeps ZombieBuddy's console trust prompts for new Java mods.
+Approving a Java mod allows its code to run; inspect the mod before trusting it.
+
+Verification and limitations
+BUILD.txt documents a source build with no prebuilt Knox compatibility agent.
+On 2026-12-03, the published source snapshot was built using Eclipse Temurin
+JDK 17 and the Windows .NET Framework compiler. --self-test returned exit code 0.
+The v1.61 application source matches the local release source. Local builds are
+not claimed to be byte-for-byte identical to the published EXE.
+The application is not represented as independently security-audited or malware-
+proof. Source availability and antivirus scans help review; neither proves safety.
+The VirusTotal link in README.txt refers to the release EXE hash, not all future
+versions, downloads, Workshop mods or files created by the application.
+
+Third-party software
+Project Zomboid and SteamCMD belong to their respective owners and are downloaded
+separately. Playit and ZombieBuddy are separate projects with their own licenses:
+https://github.com/playit-cloud/playit-agent
+https://github.com/zed-0xff/ZombieBuddy
+No third-party game classes, Workshop content or decompiled game code is included
+in this source publication. The launcher is not affiliated with those projects.
+
+Report a problem
+Use https://github.com/DC-DN/Knox-Launcher/issues for non-sensitive bug reports.
+Remove passwords, IP addresses, usernames and tokens from logs/screenshots first.
+Do not post secrets or private server databases in public issues.

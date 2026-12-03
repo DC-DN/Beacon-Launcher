@@ -1,0 +1,12 @@
+/build/
+/outputs/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.exe
+*.class
+*.jar
+*.zip
+*.knox-backup
+*.knox-tmp
