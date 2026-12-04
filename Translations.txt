@@ -1,4 +1,4 @@
-﻿Ağ|Network
+Ağ|Network
 Sunucu|Server
 Sunucu ayarları|Server settings
 Sandbox ve mod ayarları|Sandbox and mod settings
@@ -167,7 +167,7 @@ Profil ilk açılışta oluşur.|The profile is created on first launch.
 Şifre etkin|Password enabled
 Şifre kaldırıldı.|Password removed.
 Şifre kaydedildi.|Password saved.
-Şifre dışarıdan değişti. Güncel değer yüklendi.|The password changed outside Knox. The current value was loaded.
+Şifre dışarıdan değişti. Güncel değer yüklendi.|The password changed outside Beacon. The current value was loaded.
 Yerel ağ   |Local network   
 İnternet   |Internet   
 Dış IP sorgulanmadı|Public IP not requested
@@ -260,12 +260,12 @@ Java belleği için 2–512 arasında bir GB değeri gir.|Enter a Java memory li
 Dedicated server dosyalarının konumunu seç|Choose the dedicated server files location
 Bu profil henüz oluşmadı. Sunucuyu bir kez başlat ve kapat.|This profile does not exist yet. Start and stop the server once.
 Önce bu profilin dosyalarını diskten yükle.|Load this profile from disk first.
-Profil dosyaları dışarıdan değişti. Kaydetmeden önce diskten yeniden yükle.|The profile changed outside Knox. Reload it before saving.
+Profil dosyaları dışarıdan değişti. Kaydetmeden önce diskten yeniden yükle.|The profile changed outside Beacon. Reload it before saving.
 Profil ayarları kaydedildi.|Profile settings saved.
 WorkshopItems, Mods ve Map değerlerini Modlar sekmesinden değiştir.|Edit WorkshopItems, Mods, and Map on the Mods page.
 Ayar değeri tek satır olmalı.|The setting value must fit on one line.
 Önce bu profilin Sandbox dosyasını diskten yükle.|Load this profile's Sandbox file from disk first.
-Sandbox dosyası dışarıdan değişti. Diskten yeniden yükle.|The Sandbox file changed outside Knox. Reload it from disk.
+Sandbox dosyası dışarıdan değişti. Diskten yeniden yükle.|The Sandbox file changed outside Beacon. Reload it from disk.
  için geçerli bir Lua değeri gir.|: enter a valid Lua value.
 En az bir harita adı gir.|Enter at least one map name.
 Önce etkin mod listesine mod ekle.|Add mods to the active list first.
@@ -286,15 +286,15 @@ Bu konum şu anda mevcut değil.|This location does not currently exist.
 Yerleşik düzenleyici en fazla 2 MB açar. Bu dosyayı Gezginde gösterebilirsin.|The built-in editor opens files up to 2 MB. You can show this file in Explorer.
 Bu dosya UTF-8 veya BOM’lu UTF-16 metni olarak okunamadı.|This file could not be read as UTF-8 or UTF-16 with a BOM.
 Bu dosya metin düzenleyicide açılamıyor.|This file cannot be opened in the text editor.
-Dosya dışarıdan değişti. Kapatıp yeniden aç.|The file changed outside Knox. Close and reopen it.
+Dosya dışarıdan değişti. Kapatıp yeniden aç.|The file changed outside Beacon. Close and reopen it.
 Bu oyuncu adı konsol komutuyla güvenli biçimde gönderilemiyor.|This username cannot be sent safely as a console command.
 SQLite dosyası salt okunur açılamadı.|Could not open the SQLite file read-only.
 Oyuncu tablosu okunamadı.|Could not read the player table.
 Oyuncu veritabanı okunamadı (SQLite |Could not read the player database (SQLite 
 Bağlantı niteliğindeki dosya veya klasör işlenemedi: |Could not process linked file or folder: 
 Oyun normal sunucu başlangıcı bildirdi; Soft Reset tamamlanmış sayılmadı.|The game reported a normal startup. Soft Reset completion was not confirmed.
-Knox Launcher zaten açık.|Knox Launcher is already open.
-Dil değişikliği launcher yeniden açıldığında uygulanacak.|The language will change the next time Knox opens.
+Beacon Launcher zaten açık.|Beacon Launcher is already open.
+Dil değişikliği launcher yeniden açıldığında uygulanacak.|The language will change the next time Beacon opens.
 Genel|General
 Mod adı, Mod ID, Workshop kimliği veya bağlantısı|Mod name, mod ID, Workshop ID, or link
 Ara|Search
@@ -364,3 +364,4 @@ Oyuncu yetki bilgisi okunamadı.|Could not read player role information.
  için adminliği kaldırma komutu gönderildi. Sunucu kaydı doğrulanıyor…|: admin removal command sent. Verifying the server record…
  artık normal oyuncu; admin yetkisi kaldırıldı.| is now a regular player; admin access has been removed.
 Profil dosyası dışarıdan değişti. Kayıtlı ayarlar yeniden yüklensin mi? Yeniden yüklenen sunucu ve mod alanlarındaki kaydedilmemiş değişiklikler silinir. Hayır dersen düzenlemelerin korunur.|The profile file changed externally. Reload saved settings? Unsaved changes in the reloaded server and mod fields will be discarded. Choose No to keep your edits.
+Sandbox ve modlar|Sandbox and mods

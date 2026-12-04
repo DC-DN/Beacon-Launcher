@@ -1,4 +1,4 @@
-BUILD KNOX LAUNCHER 1.61 FROM SOURCE
+﻿BUILD BEACON LAUNCHER 1.67 FROM SOURCE
 
 Requirements
 - Windows x64 (WinForms and Windows-specific APIs).
@@ -15,7 +15,7 @@ Steps
    .\build.ps1 -JdkHome 'C:\path\to\jdk-17'
    If a downloaded script is blocked, inspect it first, then use
    Unblock-File .\build.ps1. Do not disable system-wide execution restrictions.
-4. Run .\outputs\KnoxLauncher-1.61.exe.
+4. Run .\outputs\BeaconLauncher-1.67.exe.
 
 The script compiles ServerCompatibility.java, packages our compatibility agent,
 and embeds it together with the translations and icon into the C# executable.
@@ -24,16 +24,16 @@ Steam, Project Zomboid, a Steam account, an API key, or a network connection aft
 the compiler tools have been installed. Game files are not part of this repository.
 
 Automated checks (Windows)
-$p = Start-Process .\outputs\KnoxLauncher-1.61.exe -ArgumentList '--self-test' -Wait -PassThru
+$p = Start-Process .\outputs\BeaconLauncher-1.67.exe -ArgumentList '--self-test' -Wait -PassThru
 $p.ExitCode
 Expected exit code: 0. These checks do not establish two-player gameplay compatibility
 or replace a security audit. Do not run a real server as part of this check.
 
 Packaging
-Compress-Archive -LiteralPath .\outputs\KnoxLauncher-1.61.exe, .\README.tr.txt, .\README.en.txt -DestinationPath .\outputs\KnoxLauncher-1.61-Windows-x64.zip
+Compress-Archive -LiteralPath .\outputs\BeaconLauncher-1.67.exe, .\README.tr.txt, .\README.en.txt -DestinationPath .\outputs\BeaconLauncher-1.67-Windows-x64.zip
 
 Release correspondence
-The C# and Java sources are the v1.61 application sources. The public build script
+The C# and Java sources are the v1.67 application sources. The public build script
 rebuilds the Java helper instead of using the maintainer's precompiled resource.
 This is not a bit-for-bit reproducible build: compiler versions, assembly metadata,
 and JAR timestamps can change binary hashes. RELEASE-CHECKSUMS.txt identifies the

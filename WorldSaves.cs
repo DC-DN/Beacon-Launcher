@@ -34,7 +34,7 @@ sealed partial class Launcher
         return IsArchivedWorld(name,Path.Combine(data,"Saves","Multiplayer"),WorldArchives,Path.Combine(PendingWorlds,name+".profile"));
     }
 
-    void BuildWorldControls(TableLayoutPanel homeLayout)
+    TableLayoutPanel BuildWorldControls(TableLayoutPanel homeLayout)
     {
         var card = AddCard(homeLayout,UiLanguage.Text("Sunucu kayıtları"),164);
         worldSelect = ButtonFor(UiLanguage.Text("Kayıt seç"),ChooseWorld,true);
@@ -44,6 +44,8 @@ sealed partial class Launcher
         worldStatus.Margin = new Padding(4,8,4,4);
         worldStatus.ForeColor = Muted;
         AddRow(card,worldStatus);
+        ((SurfaceCard)card).Hero = true;
+        return card;
     }
 
     void RefreshWorldControls()

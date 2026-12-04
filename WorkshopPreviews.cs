@@ -159,12 +159,15 @@ sealed partial class Launcher
         bool selected = (e.State & DrawItemState.Selected) != 0;
         using (var fill = new SolidBrush(selected ? Selection : e.Index%2 == 0 ? Surface : Chrome))
             e.Graphics.FillRectangle(fill,e.Bounds);
+        if (selected) using (var accent = new SolidBrush(Accent)) e.Graphics.FillRectangle(accent,e.Bounds.Left,e.Bounds.Top,3,e.Bounds.Height);
+        using (var divider = new Pen(Border)) e.Graphics.DrawLine(divider,e.Bounds.Left+14,e.Bounds.Bottom-1,e.Bounds.Right-14,e.Bounds.Bottom-1);
         if (preview != null && preview.Image != null)
-            e.Graphics.DrawImageUnscaled(preview.Image,e.Bounds.Left+7+(44-preview.Image.Width)/2,e.Bounds.Top+5+(44-preview.Image.Height)/2);
+            e.Graphics.DrawImageUnscaled(preview.Image,e.Bounds.Left+12+(44-preview.Image.Width)/2,e.Bounds.Top+11+(44-preview.Image.Height)/2);
+        else DrawNavigationIcon(e.Graphics,new Point(e.Bounds.Left+24,e.Bounds.Top+24),3,Muted);
         var flags = TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter;
-        int x = e.Bounds.Left+61, width = Math.Max(0,e.Bounds.Width-70);
-        TextRenderer.DrawText(e.Graphics,title.Length == 0 ? UiLanguage.Text("Workshop öğesi") : title,Font,new Rectangle(x,e.Bounds.Top+5,width,23),Ink,flags);
-        TextRenderer.DrawText(e.Graphics,id,Font,new Rectangle(x,e.Bounds.Top+27,width,21),Muted,flags);
+        int x = e.Bounds.Left+71, width = Math.Max(0,e.Bounds.Width-85);
+        TextRenderer.DrawText(e.Graphics,title.Length == 0 ? UiLanguage.Text("Workshop öğesi") : title,Font,new Rectangle(x,e.Bounds.Top+10,width,23),Ink,flags);
+        TextRenderer.DrawText(e.Graphics,id,Font,new Rectangle(x,e.Bounds.Top+34,width,21),Muted,flags);
         e.DrawFocusRectangle();
     }
     void OpenSelectedWorkshopFolder()

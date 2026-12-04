@@ -1,4 +1,4 @@
-KNOX LAUNCHER 1.61 — TRANSPARENCY NOTES
+﻿BEACON LAUNCHER 1.67 — TRANSPARENCY NOTES
 
 What to review
 Launcher.cs: UI, SteamCMD installation, server process, profile editing, console,
@@ -11,7 +11,7 @@ FilesPage.cs / WorldSaves.cs: local file editing and save management.
 Workshop*.cs / CollectionImport.cs / ModSearch.cs: Workshop integration.
 
 Network activity
-- api.github.com/repos/DC-DN/Knox-Launcher/releases/latest: update check at startup.
+- api.github.com/repos/DC-DN/Beacon-Launcher/releases/latest: update check at startup.
   The launcher asks before installing a newer release, checks the ZIP digest from
   GitHub, stages the update and restarts. Review the repository and release assets
   you are trusting; checksum verification is not an independent security audit.
@@ -51,9 +51,9 @@ Approving a Java mod allows its code to run; inspect the mod before trusting it.
 
 Verification and limitations
 BUILD.txt documents a source build with no prebuilt Knox compatibility agent.
-On 2026-12-03, the published source snapshot was built using Eclipse Temurin
+On 2026-12-04, the published source snapshot was built using Eclipse Temurin
 JDK 17 and the Windows .NET Framework compiler. --self-test returned exit code 0.
-The v1.61 application source matches the local release source. Local builds are
+The v1.67 application source matches the local release source. Local builds are
 not claimed to be byte-for-byte identical to the published EXE.
 The application is not represented as independently security-audited or malware-
 proof. Source availability and antivirus scans help review; neither proves safety.
@@ -69,6 +69,6 @@ No third-party game classes, Workshop content or decompiled game code is include
 in this source publication. The launcher is not affiliated with those projects.
 
 Report a problem
-Use https://github.com/DC-DN/Knox-Launcher/issues for non-sensitive bug reports.
+Use https://github.com/DC-DN/Beacon-Launcher/issues for non-sensitive bug reports.
 Remove passwords, IP addresses, usernames and tokens from logs/screenshots first.
 Do not post secrets or private server databases in public issues.

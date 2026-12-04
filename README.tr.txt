@@ -1,14 +1,14 @@
-﻿Knox Launcher
+﻿Beacon Launcher
 
 Made By D-D. Programı paylaşırken D-D atfını koruyun ve uygulamayı kendi çalışmanız olarak sunmayın.
 
-Knox Launcher, Project Zomboid dedicated sunucusunu Windows bilgisayarında kurup yönetmeni sağlar. Sunucu dosyaları, dünya kayıtları ve modlar host bilgisayarda kalır. Arkadaşların bağlanacakları zaman host bilgisayarın ve sunucu açık olmalı.
+Beacon Launcher, Project Zomboid dedicated sunucusunu Windows bilgisayarında kurup yönetmeni sağlar. Sunucu dosyaları, dünya kayıtları ve modlar host bilgisayarda kalır. Arkadaşların bağlanacakları zaman host bilgisayarın ve sunucu açık olmalı.
 
-Bu kılavuz Knox Launcher 1.61 ve Türkçe arayüz için yazıldı. Sağ üstteki Language menüsünden English seçebilirsin.
+Bu kılavuz Beacon Launcher 1.67 ve Türkçe arayüz için yazıldı. Sağ üstteki Language menüsünden English seçebilirsin.
 
 1. Sunucuyu kur
 
-1. KnoxLauncher-1.61.exe dosyasını aç.
+1. BeaconLauncher-1.67.exe dosyasını aç.
 2. Soldaki Sunucu sayfasında Sunucu kayıtları → Yeni kayıt ile dünyana bir ad ver. Daha önce kurduğun bir sunucu varsa Kayıt açılır listesinden profilini seç.
 3. Kurulum tercihleri altında sunucu dosyalarının konumunu seç. Varsayılan klasörü kullanabilirsin. Steam’in kararlı sürümünü kullanıyorsan Steam dalı alanını boş bırak. Build 41 için legacy41 yaz. Arkadaşların da sunucuyla uyumlu oyun sürümünü kullanmalı.
 4. Kur / Güncelle düğmesine bas. İlk kurulumda SteamCMD ve oyun sunucusu indirilir. Konsol sekmesinde “Sunucu dosyaları hazır” mesajını bekle.
@@ -91,7 +91,7 @@ Yönetim: Oyuncu seçerek sunucudan atabilir veya banlayabilirsin. Alt bölümde
 
 
 
-6. ZombieBuddy ve Viewpoint Trauma sunucu desteği (1.61)
+6. ZombieBuddy ve Viewpoint Trauma sunucu desteği (1.67)
 ZombieBuddy ve kullanacağın modları etkinleştir, Modları kaydet'e bas ve sunucuyu başlat. Knox, test edilmiş ZombieBuddy 2.3.4 çalışma dosyasını otomatik hazırlar. Uygun yerel kopya yoksa resmî GitHub paketini indirir ve SHA-256 değerini doğrular. İlk indirmede internet gerekir.
 Sunucu için hazırlanan dosyalar kurulum klasöründeki .knox-zombie-buddy içinde tutulur. Orijinal StartServer64.bat ve Workshop JAR'ları değiştirilmez. Başka bir Java agent içeren özel başlangıç betikleriyle çakışma varsa Knox işlemi durdurur.
 Sunucu algılama düzeltmesi sayesinde mod.info içinde media/java/client altında tanımlanmış JAR'lar otomatik atlanır. Test edilen Trauma paketinde Viewpoint.jar ve TraumaVisceral.jar atlanır, TraumaSyncServer.jar yüklenir. Paketteki Sync modunun da etkin olduğundan emin ol.
@@ -99,3 +99,4 @@ Yeni veya değişmiş Java modunda Konsol'da mod adı ve dosya özetiyle güven 
 Bu destek dedicated server içindir. Oyuncuların kendi bilgisayarlarında ZombieBuddy ve gerekli istemci modlarını kurması gerekir. Uyumluluk, Project Zomboid 42.22.2 / ZombieBuddy 2.3.4 ve Viewpoint Trauma MP test paketiyle doğrulandı; ileride farklı yükleyici sürümleri ayrıca doğrulanmalıdır.
 
 Yönetim: Oyuncuyu seçip Adminliği kaldır düğmesine basarak normal oyuncu yetkisine döndürebilirsin. Sunucu açık ve hazır olmalı. Ayarlar seçili profilden otomatik okunur; Diskten yükle düğmeleri kaldırıldı.
+

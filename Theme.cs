@@ -26,16 +26,37 @@ sealed partial class Launcher
 
     sealed class SurfaceCard : TableLayoutPanel
     {
+        public bool Hero { get; set; }
         public SurfaceCard()
         {
-            BackColor = Chrome;
+            BackColor = Surface;
+            AutoSize = false;
             ColumnCount = 1;
             ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
             Dock = DockStyle.Top;
 
             Margin = new Padding(2,7,2,15);
-            Padding = new Padding(16,12,16,14);
+            Padding = new Padding(20,15,20,20);
             SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw,true);
+        }
+        bool fitting;
+        protected override void OnLayout(LayoutEventArgs e)
+        {
+            base.OnLayout(e);
+            if (fitting || Width < 40) return;
+            fitting = true;
+            try
+            {
+                int height = Padding.Vertical;
+                foreach (Control child in Controls)
+                {
+                    int width = Math.Max(1,ClientSize.Width-Padding.Horizontal-child.Margin.Horizontal);
+                    int desired = child.AutoSize ? child.GetPreferredSize(new Size(width,0)).Height : child.Height;
+                    height += desired+child.Margin.Vertical;
+                }
+                if (Height != height) Height = height;
+            }
+            finally { fitting = false; }
         }
         protected override void OnPaintBackground(PaintEventArgs e)
         {
@@ -43,7 +64,7 @@ sealed partial class Launcher
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             var frame = new Rectangle(1,1,Width-3,Height-3);
             using (var outline = RoundedPath(frame,15))
-            using (var fill = new SolidBrush(BackColor))
+            using (Brush fill = new SolidBrush(BackColor))
             using (var pen = new Pen(Border))
             {
                 e.Graphics.FillPath(fill,outline);
@@ -83,6 +104,7 @@ sealed partial class Launcher
         bool pointerInside, pressed;
         public bool Selected { get; set; }
         public bool NavigationItem { get; set; }
+        public int NavigationIcon { get; set; }
 
         public SoftButton()
         {
@@ -147,13 +169,18 @@ sealed partial class Launcher
                 using (var paint = new SolidBrush(Accent)) e.Graphics.FillPath(paint,stripe);
             }
             int textLeft = Padding.Left;
+            if (NavigationItem)
+            {
+                DrawNavigationIcon(e.Graphics,new Point(textLeft,Height/2-9),NavigationIcon,Selected ? Accent : ForeColor);
+                textLeft += 29;
+            }
             if (Image != null)
             {
                 e.Graphics.DrawImageUnscaled(Image,textLeft,(Height-Image.Height)/2);
                 textLeft += Image.Width+7;
             }
             var bounds = new Rectangle(textLeft,0,Math.Max(0,Width-textLeft-Padding.Right),Height);
-            using (var brush = new SolidBrush(Enabled ? ForeColor : Color.FromArgb(139,132,124)))
+            using (var brush = new SolidBrush(Enabled ? ForeColor : Color.FromArgb(132,122,111)))
             using (var format = new StringFormat { Alignment = TextAlign == ContentAlignment.MiddleLeft ? StringAlignment.Near : StringAlignment.Center,
                 LineAlignment = StringAlignment.Center, FormatFlags = StringFormatFlags.NoWrap, Trimming = StringTrimming.EllipsisCharacter })
                 e.Graphics.DrawString(Text,Font,brush,bounds,format);
@@ -323,7 +350,7 @@ sealed partial class Launcher
         pill.Selected = selected;
         pill.BackColor = selected ? Selection : Chrome;
         pill.ForeColor = selected ? Accent : Muted;
-        pill.FlatAppearance.MouseOverBackColor = selected ? Color.FromArgb(69,55,45) : Hover;
+        pill.FlatAppearance.MouseOverBackColor = selected ? Blend(Selection,Accent,0.12f) : Hover;
         pill.Invalidate();
     }
 }

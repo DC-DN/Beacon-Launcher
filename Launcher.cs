@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -39,7 +39,7 @@ static class Entry
                     }
                 } while (UiLanguage.Reopen);
             }
-            else MessageBox.Show(UiLanguage.Text("Knox Launcher zaten açık."),"Knox Launcher");
+            else MessageBox.Show(UiLanguage.Text("Beacon Launcher zaten açık."),"Beacon Launcher");
         }
     }
 }
@@ -56,6 +56,7 @@ sealed partial class Launcher : Form
     static readonly Color Ready = Color.FromArgb(183,215,166);
     static readonly Color Selection = Color.FromArgb(56,44,36);
     static readonly Color Hover = Color.FromArgb(46,41,36);
+    static readonly Color InputSurface = Color.FromArgb(28,25,22);
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
     readonly string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KnoxLauncher");
     readonly string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Zomboid");
@@ -113,8 +114,8 @@ sealed partial class Launcher : Form
     public Launcher(string dataDirectory = null)
     {
         if (dataDirectory != null) data = dataDirectory;
-        Text = "Knox Launcher  |  Project Zomboid";
-        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        Text = "Beacon Launcher  |  Project Zomboid";
+        Icon = Icon.ExtractAssociatedIcon(typeof(Launcher).Assembly.Location);
         MinimumSize = new Size(1000,720);
         Size = new Size(1240,840);
         StartPosition = FormStartPosition.CenterScreen;
@@ -132,14 +133,14 @@ sealed partial class Launcher : Form
         sidebar.Margin = Padding.Empty;
         sidebar.BackColor = Chrome;
         shell.Controls.Add(sidebar,0,0);
-        var brand = new Label { Text = "Knox Launcher", Location = new Point(68,22), AutoSize = true,
-            Font = new Font("Segoe UI Semibold",16), ForeColor = Ink };
+        var brand = new Label { Text = "BEACON", Location = new Point(69,24), AutoSize = true,
+            Font = new Font("Segoe UI Semibold",19), ForeColor = Ink };
         sidebar.Controls.Add(brand);
         var brandIcon = new PictureBox { Location = new Point(20,25), Size = new Size(38,38), SizeMode = PictureBoxSizeMode.Zoom, Image = Icon.ToBitmap() };
         brandIcon.Disposed += delegate { brandIcon.Image.Dispose(); };
         sidebar.Controls.Add(brandIcon);
         var authorCredit = new Label { Name = "authorCredit", Text = "Made By D-D", AutoSize = true,
-            Font = new Font("Segoe UI Semibold",10), ForeColor = Accent };
+            Font = new Font("Segoe UI Semibold",10), ForeColor = Ink };
         sidebar.Controls.Add(authorCredit);
         var versionCredit = new Label { Name = "versionCredit", Text = "v"+typeof(Launcher).Assembly.GetName().Version.ToString(2),
             AutoSize = true, ForeColor = Muted, Font = new Font("Segoe UI",9) };
@@ -150,19 +151,25 @@ sealed partial class Launcher : Form
         };
         sidebar.SizeChanged += delegate { placeCredit(); };
         placeCredit();
-        sidebar.Controls.Add(new Label { Text = "Project Zomboid", Location = new Point(71,54), AutoSize = true, ForeColor = Muted });
+        sidebar.Controls.Add(new Label { Text = "Project Zomboid Launcher", Location = new Point(71,62), AutoSize = true, ForeColor = Muted, Font = new Font("Segoe UI",8.5f) });
 
         var main = new TableLayoutPanel { Dock = DockStyle.Fill, Margin = Padding.Empty, ColumnCount = 1, RowCount = 2 };
         main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
-        main.RowStyles.Add(new RowStyle(SizeType.Absolute,113));
+        main.RowStyles.Add(new RowStyle(SizeType.Absolute,148));
         main.RowStyles.Add(new RowStyle(SizeType.Percent,100));
         shell.Controls.Add(main,1,0);
         var header = new HeaderPanel { Dock = DockStyle.Fill, Margin = Padding.Empty, BackColor = Chrome };
         pageHeading.AutoSize = true;
-        pageHeading.Location = new Point(28,18);
-        pageHeading.Font = new Font("Segoe UI Semibold",24);
+        pageHeading.Location = new Point(28,55);
+        pageHeading.Font = new Font("Segoe UI Semibold",23);
         header.Controls.Add(pageHeading);
-        var statusRow = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Location = new Point(31,68),
+        var breadcrumb = new Label { AutoSize = false, Location = new Point(31,22), Height = 23, ForeColor = Muted, Font = new Font("Segoe UI",9), AutoEllipsis = true };
+        header.Controls.Add(breadcrumb);
+        Action updateBreadcrumb = () => { breadcrumb.Text = "Beacon / " + (string.IsNullOrWhiteSpace(profile.Text) ? UiLanguage.Text("Sunucu") : profile.Text); breadcrumb.Width = Math.Max(80,header.Width-275); };
+        profile.TextChanged += delegate { updateBreadcrumb(); };
+        header.SizeChanged += delegate { updateBreadcrumb(); };
+        updateBreadcrumb();
+        var statusRow = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Location = new Point(31,104),
             Margin = Padding.Empty, Padding = Padding.Empty };
         serverIndicator.AutoSize = true;
         serverIndicator.Font = new Font("Segoe UI Semibold",10);
@@ -192,14 +199,12 @@ sealed partial class Launcher : Form
         install = ButtonFor(UiLanguage.Text("Kur / Güncelle"),() => RunBusy(Install),true);
         start = ButtonFor(UiLanguage.Text("Başlat"),() => RunBusy(StartServer),true);
         stop = ButtonFor(UiLanguage.Text("Kaydet ve durdur"),Stop);
-        Row(h,start,stop,install,ButtonFor(UiLanguage.Text("Launcher tercihlerini kaydet"),SavePreferences,true));
-        BuildWorldControls(h);
+        var serverCard = BuildWorldControls(h);
+        Row(serverCard,start,stop,install,ButtonFor(UiLanguage.Text("Launcher tercihlerini kaydet"),SavePreferences,true));
 
-        var connectionCard = AddCard(h,UiLanguage.Text("Sunucu bağlantı bilgileri"),230);
-        connectionCard.SizeChanged += delegate {
-            int desired = connectionCard.Width < 714 ? 320 : 230;
-            if (connectionCard.Height != desired) connectionCard.Height = desired;
-        };
+        var details = new DetailCards();
+        AddRow(h,details);
+        var connectionCard = AddCard(details,UiLanguage.Text("Sunucu bağlantı bilgileri"),230);
         copyLan = ButtonFor(UiLanguage.Text("Adresi kopyala"),() => CopyConnection(AddressWithPort(lanIp,connectionPorts)));
         copyLanIp = ButtonFor(UiLanguage.Text("IP’yi kopyala"),() => CopyConnection(lanIp));
         copyInternet = ButtonFor(UiLanguage.Text("Adresi kopyala"),() => CopyConnection(AddressWithPort(internetIp,connectionPorts)));
@@ -212,7 +217,8 @@ sealed partial class Launcher : Form
         ConnectionRow(connectionCard,lanDetails,copyLan,copyLanIp);
         ConnectionRow(connectionCard,internetDetails,copyInternet,copyInternetIp,discoverInternet);
         ConnectionRow(connectionCard,portDetails,copyPort,copyDirectPort);
-        var accessCard = AddCard(h,UiLanguage.Text("Oyuncu erişimi"),196);
+        var accessCard = AddCard(details,UiLanguage.Text("Oyuncu erişimi"),196);
+        details.ArrangeCards();
         Field(accessCard,UiLanguage.Text("Sunucuya giriş şifresi"),joinPassword,"");
         joinPassword.UseSystemPasswordChar = true;
         var revealPassword = new CheckBox { Text = UiLanguage.Text("Şifreyi göster"), AutoSize = true, Margin = new Padding(7,9,7,4) };
@@ -294,9 +300,10 @@ sealed partial class Launcher : Form
         workshopFilter.TextChanged += delegate { RenderWorkshopList(); };
         RenderWorkshopList();
         workshopList.Dock = DockStyle.Top;
-        workshopList.Height = 218;
+        workshopList.Height = 274;
         workshopList.DrawMode = DrawMode.OwnerDrawFixed;
-        workshopList.ItemHeight = 54;
+        workshopList.ItemHeight = 66;
+        workshopList.BorderStyle = BorderStyle.None;
         workshopList.DrawItem += DrawWorkshopItem;
         workshopList.IntegralHeight = false;
         workshopList.BackColor = Surface;
@@ -361,14 +368,14 @@ sealed partial class Launcher : Form
         top.WrapContents = false;
         console.Controls.Add(consoleLayout);
         Editor(log,consoleLayout);
-        log.BackColor = Color.FromArgb(10,10,10);
+        log.BackColor = InputSurface;
         console.Padding = new Padding(22,16,22,16);
         log.Margin = Padding.Empty;
         log.ReadOnly = true;
         consoleLayout.SetCellPosition(log,new TableLayoutPanelCellPosition(0,0));
         consoleLayout.Controls.Add(top,0,1);
         folder.TextChanged += delegate { fileDirectory = null; };
-        profile.TextChanged += delegate { ClearProfileConfig(); sandboxFile = null; RefreshConnectionDetails(); LoadTunnelAddress(); LoadJoinPassword(); RefreshWorldControls(); };
+        profile.TextChanged += delegate { ClearProfileConfig(); sandboxFile = null; ++sandboxLoadRequest; sandboxLoading = false; ++sandboxMetadataRequest; RefreshConnectionDetails(); LoadTunnelAddress(); LoadJoinPassword(); RefreshWorldControls(); };
         DarkScrollbars(this);
         LoadPreferences();
         if (ValidProfileName(profile.Text.Trim()) && IsArchivedWorld(profile.Text.Trim()))
@@ -401,12 +408,15 @@ sealed partial class Launcher : Form
         workspace.Controls.Add(page);
         var button = ButtonFor(title,() => ShowPage(page));
         button.AutoSize = false;
-        button.Size = new Size(220,43);
-        button.Location = new Point(14,102 + navigation.Count * 49);
+        button.Size = new Size(222,44);
+        button.Location = new Point(14,112 + navigation.Count * 50 + (navigation.Count >= 4 ? 18 : 0));
+        button.Font = new Font("Segoe UI",9.5f);
+        if (navigation.Count == 2) button.Text = UiLanguage.Text("Sandbox ve modlar");
         button.TextAlign = ContentAlignment.MiddleLeft;
         button.AutoEllipsis = false;
-        button.Padding = new Padding(22,0,8,0);
+        button.Padding = new Padding(14,0,9,0);
         ((SoftButton)button).NavigationItem = true;
+        ((SoftButton)button).NavigationIcon = navigation.Count;
         button.FlatAppearance.BorderSize = 0;
         sidebar.Controls.Add(button);
         navigation.Add(page,button);
@@ -427,7 +437,7 @@ sealed partial class Launcher : Form
         pageHeading.Text = page.Text;
         page.Show();
         if ((page == configuration || page == modPage) && !loaded) Guard(LoadSavedProfileIfAvailable);
-        if (page == sandboxPage && sandboxFile == null) Guard(LoadSandbox);
+        if (page == sandboxPage && sandboxFile == null && !sandboxLoading) Guard(LoadSandbox);
         if (page == filesPage && fileDirectory == null) Guard(() => BrowseFileRoot(ServerDir));
         if (page == adminPage) LoadPlayers();
         foreach (var item in navigation) SelectPill(item.Value,item.Key == page);
@@ -521,6 +531,11 @@ sealed partial class Launcher : Form
         sandboxGrid.Columns[0].FillWeight = 32;
         sandboxGrid.Columns[1].FillWeight = 45;
         sandboxGrid.Columns[2].FillWeight = 23;
+        sandboxGrid.Columns[1].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+        sandboxGrid.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        // Measure only visible rows; full-table autosizing would block large mod lists.
+        sandboxGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
+        sandboxGrid.RowTemplate.MinimumHeight = 42;
         sandboxGrid.CellClick += (sender,e) => {
             if (e.RowIndex >= 0 && e.ColumnIndex == 2) ActivateSandboxCell(sandboxGrid.Rows[e.RowIndex].Cells[2]);
         };
@@ -547,13 +562,45 @@ sealed partial class Launcher : Form
         sandbox.Hide();
     }
 
-    void LoadSandbox()
+    int sandboxLoadRequest;
+    bool sandboxLoading;
+    async void LoadSandbox()
     {
-        sandboxFile = Path.Combine(data,"Server",Profile+"_SandboxVars.lua");
-        originalSandbox = File.Exists(sandboxFile) ? File.ReadAllText(sandboxFile) : "";
-        gameSandboxKeys = ReadGameSandboxKeys(ServerDir);
-        ResetSandboxSource(originalSandbox);
-        if (sandboxRaw) sandboxStatus.Text = UiLanguage.Text("Ham Lua • ") + Path.GetFileName(sandboxFile);
+        int request = ++sandboxLoadRequest;
+        string target = Path.Combine(data,"Server",Profile+"_SandboxVars.lua"), serverDirectory = ServerDir;
+        sandboxLoading = true;
+        sandboxGrid.Enabled = sandbox.Enabled = false;
+        sandboxStatus.Text = UiLanguage.English ? "Loading settings…" : "Ayarlar yükleniyor…";
+        try
+        {
+            var result = await Task.Run(() => new {
+                Source = File.Exists(target) ? File.ReadAllText(target) : "",
+                Keys = ReadGameSandboxKeys(serverDirectory)
+            });
+            if (IsDisposed || Disposing || request != sandboxLoadRequest || ServerDir != serverDirectory ||
+                target != Path.Combine(data,"Server",Profile+"_SandboxVars.lua")) return;
+            sandboxFile = target;
+            originalSandbox = result.Source;
+            gameSandboxKeys = result.Keys;
+            ResetSandboxSource(originalSandbox);
+            if (sandboxRaw) sandboxStatus.Text = UiLanguage.Text("Ham Lua • ") + Path.GetFileName(sandboxFile);
+        }
+        catch (Exception error)
+        {
+            if (!IsDisposed && !Disposing && request == sandboxLoadRequest)
+            {
+                sandboxStatus.Text = UiLanguage.English ? "Settings could not be loaded. Reopen this tab to retry." : "Ayarlar yüklenemedi. Tekrar denemek için sekmeyi yeniden aç.";
+                Log(error.Message);
+            }
+        }
+        finally
+        {
+            if (request == sandboxLoadRequest && !IsDisposed && !Disposing)
+            {
+                sandboxLoading = false;
+                sandboxGrid.Enabled = sandbox.Enabled = true;
+            }
+        }
     }
 
     void ResetSandboxSource(string source)
@@ -563,7 +610,7 @@ sealed partial class Launcher : Form
         sandboxChanges.Clear();
         sandboxSettings = SandboxDocument.Read(source);
         RebuildSandboxGroups();
-        RenderSandbox();
+        LocalizeSandboxSettings();
     }
 
     static HashSet<string> ReadGameSandboxKeys(string serverDirectory)
@@ -614,7 +661,9 @@ sealed partial class Launcher : Form
         sandboxGrid.SuspendLayout();
         try
         {
-            sandboxGrid.Rows.Clear();
+            int firstRow = Math.Max(0,sandboxGrid.FirstDisplayedScrollingRowIndex);
+            string selectedKey = sandboxGrid.CurrentRow == null ? null : Convert.ToString(sandboxGrid.CurrentRow.Cells[0].Value);
+            var rows = new List<DataGridViewRow>();
             string group = selectedSandboxGroup;
             string query = sandboxSearch.Text.Trim();
             foreach (var setting in ActiveSandboxScope().Where(item =>
@@ -624,7 +673,8 @@ sealed partial class Launcher : Form
             {
                 string value;
                 if (!sandboxChanges.TryGetValue(setting,out value)) value = setting.Literal;
-                var row = sandboxGrid.Rows[sandboxGrid.Rows.Add(setting.Key,setting.Description,value)];
+                var row = (DataGridViewRow)sandboxGrid.RowTemplate.Clone();
+                row.CreateCells(sandboxGrid,setting.Key,setting.Description,value);
                 row.Tag = setting;
 
                 if (setting.Literal == "true" || setting.Literal == "false")
@@ -642,7 +692,13 @@ sealed partial class Launcher : Form
                     cell.Value = value;
                 }
                 ApplySettingTooltip(row, SandboxTooltip(setting));
+                rows.Add(row);
             }
+            sandboxGrid.Rows.Clear();
+            sandboxGrid.Rows.AddRange(rows.ToArray());
+            var selected = rows.FirstOrDefault(r => Convert.ToString(r.Cells[0].Value) == selectedKey);
+            if (selected != null) sandboxGrid.CurrentCell = selected.Cells[2];
+            if (rows.Count > 0) sandboxGrid.FirstDisplayedScrollingRowIndex = Math.Min(firstRow,rows.Count-1);
         }
         finally
         {
@@ -686,6 +742,7 @@ sealed partial class Launcher : Form
 
     void SaveSandbox()
     {
+        if (sandboxLoading) return;
         string target = Path.Combine(data,"Server",Profile+"_SandboxVars.lua");
         if (sandboxFile != target || !File.Exists(target))
             throw new InvalidOperationException(UiLanguage.Text("Önce bu profilin Sandbox dosyasını diskten yükle."));
@@ -829,19 +886,21 @@ sealed partial class Launcher : Form
         grid.DefaultCellStyle.ForeColor = Ink;
         grid.BorderStyle = BorderStyle.None;
         grid.GridColor = Border;
-        grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+        grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        grid.DefaultCellStyle.Padding = new Padding(10,4,8,4);
         grid.ColumnHeadersDefaultCellStyle.BackColor = Chrome;
         grid.ColumnHeadersDefaultCellStyle.ForeColor = Muted;
         grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Chrome;
-        grid.ColumnHeadersHeight = 34;
-        grid.RowTemplate.Height = 28;
+        grid.ColumnHeadersHeight = 42;
+        grid.RowTemplate.Height = 42;
         grid.DefaultCellStyle.SelectionBackColor = Selection;
         grid.DefaultCellStyle.SelectionForeColor = Ink;
-        grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(29,27,25);
+        grid.AlternatingRowsDefaultCellStyle.BackColor = Surface;
     }
     static void Style(TextBox box)
     {
-        box.BackColor = Surface;
+        box.BackColor = InputSurface;
         box.ForeColor = Ink;
         box.BorderStyle = BorderStyle.FixedSingle;
     }
@@ -850,9 +909,7 @@ sealed partial class Launcher : Form
         Note(parent,label);
         Style(box);
         box.Text = value;
-        box.Dock = DockStyle.Top;
-        box.Margin = new Padding(4,0,4,8);
-        AddRow(parent,box);
+        AddRow(parent,new InputFrame(box));
     }
     static void Multi(TableLayoutPanel parent,string label,TextBox box,int height)
     {
@@ -860,6 +917,7 @@ sealed partial class Launcher : Form
         box.Multiline = true;
         box.ScrollBars = ScrollBars.Vertical;
         box.Height = height;
+        if (box.Parent is InputFrame) ((InputFrame)box.Parent).SetMultilineHeight(height);
     }
     static void Editor(TextBox box,Control parent)
     {
@@ -919,7 +977,7 @@ sealed partial class Launcher : Form
         start.BackColor = start.Enabled ? Accent : Surface;
         start.ForeColor = start.Enabled ? Background : Muted;
         start.FlatAppearance.BorderColor = start.Enabled ? Accent : Border;
-        start.FlatAppearance.MouseOverBackColor = Color.FromArgb(187,160,132);
+        start.FlatAppearance.MouseOverBackColor = Blend(Accent,Ink,0.2f);
         if (softResetFailed && !starting)
             SetServerIndicator(UiLanguage.Text("Soft Reset başarısız"),Accent,Color.FromArgb(63,46,29),
                 UiLanguage.Text("Ayrıntılar ve yedek konumu Konsolda."));
@@ -927,9 +985,9 @@ sealed partial class Launcher : Form
             SetServerIndicator(UiLanguage.Text("Kapatılıyor"),Color.FromArgb(239,181,103),Color.FromArgb(63,46,29),
                 shutdownSlow ? UiLanguage.Text("30 saniyeyi aştı • Konsol’u kontrol et") : UiLanguage.Text("Dünya kaydediliyor ve sunucu kapatılıyor"));
         else if (running && serverReady)
-            SetServerIndicator(UiLanguage.Text("Çevrimiçi"),Ready,Color.FromArgb(38,48,34),UiLanguage.Text("Oyun bağlantı kabul etmeye hazır"));
+            SetServerIndicator(UiLanguage.Text("Çevrimiçi"),Ready,Color.FromArgb(24,59,53),UiLanguage.Text("Oyun bağlantı kabul etmeye hazır"));
         else if (running || starting)
-            SetServerIndicator(UiLanguage.Text("Başlatılıyor"),Accent,Color.FromArgb(61,40,28),
+            SetServerIndicator(UiLanguage.Text("Başlatılıyor"),Accent,Selection,
                 passwordPrompt ?? UiLanguage.Text("Oyun hazırlanıyor • ayrıntılar Konsol’da"));
         else
             SetServerIndicator(UiLanguage.Text("Çevrimdışı"),Muted,Surface,
@@ -1785,12 +1843,14 @@ sealed partial class Launcher : Form
     }
     static void ConnectionRow(TableLayoutPanel parent,Label label,params Button[] actions)
     {
-        label.AutoSize = false;
-        label.Size = new Size(255,36);
+        label.AutoSize = true;
+        label.Dock = DockStyle.Top;
+        label.Margin = new Padding(4,8,4,3);
         label.Font = new Font("Segoe UI Semibold",10);
         label.TextAlign = ContentAlignment.MiddleLeft;
         label.ForeColor = Ink;
-        Row(parent,new Control[]{label}.Concat(actions).ToArray());
+        AddRow(parent,label);
+        Row(parent,actions.Cast<Control>().ToArray());
     }
 
     static string AddressWithPort(string ip,int[] ports)
@@ -1985,7 +2045,8 @@ sealed partial class Launcher : Form
             RevokeAdminCommand("Example Player",false) != "setaccesslevel \"Example Player\" none")
             throw new Exception("Admin removal command formatting failed");
         string updateJson = "{\"draft\":false,\"prerelease\":false,\"tag_name\":\"v1.54\",\"assets\":[{\"name\":\"KnoxLauncher-1.54-Windows-x64.zip\",\"browser_download_url\":\"https://github.com/DC-DN/Knox-Launcher/releases/download/v1.54/KnoxLauncher-1.54-Windows-x64.zip\",\"digest\":\"sha256:" + new string('a',64) + "\",\"size\":1024}]}";
-        if (LauncherUpdate.Parse(updateJson).Version != new Version(1,54,0,0) ||
+        if (LauncherUpdate.Parse(updateJson.Replace("Knox-Launcher","Beacon-Launcher").Replace("KnoxLauncher-","BeaconLauncher-")).Version != new Version(1,54,0,0) ||
+            LauncherUpdate.Parse(updateJson).Version != new Version(1,54,0,0) ||
             LauncherUpdate.ParseVersion("v1.9") >= LauncherUpdate.ParseVersion("v1.53") ||
             LauncherUpdate.Parse(updateJson.Replace("\"draft\":false","\"draft\":true")) != null ||
             LauncherUpdate.Parse(updateJson.Replace("\"prerelease\":false","\"prerelease\":true")) != null ||

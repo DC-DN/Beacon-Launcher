@@ -1,14 +1,14 @@
-﻿Knox Launcher
+﻿Beacon Launcher
 
-Made By D-D. When sharing Knox Launcher, keep the D-D credit and do not present the application as your own work.
+Made By D-D. When sharing Beacon Launcher, keep the D-D credit and do not present the application as your own work.
 
-Knox Launcher lets you install and manage a Project Zomboid dedicated server on Windows. Server files, world saves, and mods stay on the host computer. Keep the host computer and server running whenever friends want to join.
+Beacon Launcher lets you install and manage a Project Zomboid dedicated server on Windows. Server files, world saves, and mods stay on the host computer. Keep the host computer and server running whenever friends want to join.
 
-This guide uses the English interface in Knox Launcher 1.61. Select English from the Language menu in the top-right corner. Türkçe kılavuz (README.tr.txt)
+This guide uses the English interface in Beacon Launcher 1.67. Select English from the Language menu in the top-right corner. Türkçe kılavuz (README.tr.txt)
 
 1. Install the server
 
-1. Open KnoxLauncher-1.61.exe.
+1. Open BeaconLauncher-1.67.exe.
 2. On the Server page, choose Server saves → New save and name your world. If you already have a server profile, use the save dropdown to select it.
 3. Under Installation preferences, choose where to install the server files or keep the default folder. Leave Steam branch blank for the stable release, or enter legacy41 for Build 41. Players need a game build compatible with the server.
 4. Click Install / Update. On the first installation, Knox downloads SteamCMD and the dedicated server. Wait for the Console to report that the server files are ready.
@@ -91,7 +91,7 @@ Administration: Select a player to kick or ban. Select a banned player in the lo
 
 
 
-6. ZombieBuddy and Viewpoint Trauma server support (1.61)
+6. ZombieBuddy and Viewpoint Trauma server support (1.67)
 Enable ZombieBuddy and your mods, click Save mods, then start the server. Knox prepares the tested ZombieBuddy 2.3.4 runtime automatically. If a matching local copy is unavailable, it downloads the official GitHub package and verifies its SHA-256 hash. The first download requires internet access.
 Server runtime files are stored in .knox-zombie-buddy inside the installation folder. The original StartServer64.bat and Workshop JARs are not modified. Knox stops if a customized startup script already contains a conflicting Java agent.
 The server-detection compatibility fix automatically skips JARs declared under media/java/client in mod.info. In the tested Trauma package, Viewpoint.jar and TraumaVisceral.jar are skipped while TraumaSyncServer.jar loads. Keep the package's Sync mod enabled too.
@@ -99,3 +99,4 @@ New or changed Java mods require approval in Console, with the mod name and file
 This integration is for dedicated servers. Players still need their client-side ZombieBuddy installation and required mods. Compatibility was verified with Project Zomboid 42.22.2, ZombieBuddy 2.3.4 and the Viewpoint Trauma MP test package. Future loader versions require separate validation.
 
 Administration: Select a player and click Remove admin to restore regular player access. The server must be online and ready. Settings load automatically for the selected profile; Load from disk buttons have been removed.
+

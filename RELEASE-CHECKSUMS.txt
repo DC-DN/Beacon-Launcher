@@ -1,2 +1,5 @@
-b2cefa1e6a040586be12dd0e03d3cbe6b7264612f29d7065044c250fcd28f9e7  KnoxLauncher-1.61.exe
-4d3ff06b0c3a6665c1e969525a196cdf0cea30ad6f95a0fae335daaae34a89af  KnoxLauncher-1.61-Windows-x64.zip
+Beacon Launcher v1.67 - SHA-256
+Built from the published v1.67 source.
+
+be71cd0b71891cd1c5d2abde76c74fcfbb1f51472b676eed53486f8aec36ab07  BeaconLauncher-1.67.exe
+7aeca5ee98924560fc1d81e05ccc550e4caedf2245e18cd28c715ef0e1981771  BeaconLauncher-1.67-Windows-x64.zip

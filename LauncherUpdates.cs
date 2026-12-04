@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 static class LauncherUpdate
 {
-    internal const string Api = "https://api.github.com/repos/DC-DN/Knox-Launcher/releases/latest";
+    internal const string Api = "https://api.github.com/repos/DC-DN/Beacon-Launcher/releases/latest";
     internal sealed class Release { public Version Version; public string Url, Digest, Name; public long Size; }
     internal static Version ParseVersion(string tag)
     {
@@ -31,12 +31,12 @@ static class LauncherUpdate
         foreach (var asset in ((System.Collections.IEnumerable)data["assets"]).Cast<Dictionary<string,object>>())
         {
             string name = Convert.ToString(asset["name"]);
-            if (!System.Text.RegularExpressions.Regex.IsMatch(name,@"\AKnoxLauncher-[0-9.]+-Windows-x64\.zip\z")) continue;
-            if (ParseVersion(name.Substring(13,name.Length-13-16)) != version) continue;
+            var package = System.Text.RegularExpressions.Regex.Match(name,@"\A(?:BeaconLauncher|KnoxLauncher)-([0-9.]+)-Windows-x64\.zip\z");
+            if (!package.Success || ParseVersion(package.Groups[1].Value) != version) continue;
             Uri url;
             if (!Uri.TryCreate(Convert.ToString(asset["browser_download_url"]),UriKind.Absolute,out url) ||
                 url.Scheme != "https" || url.Host != "github.com" ||
-                !url.AbsolutePath.StartsWith("/DC-DN/Knox-Launcher/releases/download/",StringComparison.Ordinal)) continue;
+                !(url.AbsolutePath.StartsWith("/DC-DN/Beacon-Launcher/releases/download/",StringComparison.Ordinal) || url.AbsolutePath.StartsWith("/DC-DN/Knox-Launcher/releases/download/",StringComparison.Ordinal))) continue;
             object digest;
             if (!asset.TryGetValue("digest",out digest) || !System.Text.RegularExpressions.Regex.IsMatch(Convert.ToString(digest),@"\Asha256:[a-fA-F0-9]{64}\z")) continue;
             long size = Convert.ToInt64(asset["size"]);
@@ -55,7 +55,7 @@ static class LauncherUpdate
         using (var archive=ZipFile.OpenRead(zip))
         {
             var entries=archive.Entries.Where(x=>x.FullName==x.Name &&
-                System.Text.RegularExpressions.Regex.IsMatch(x.Name,@"\AKnoxLauncher-[0-9.]+\.exe\z")).ToArray();
+                System.Text.RegularExpressions.Regex.IsMatch(x.Name,@"\A(?:BeaconLauncher|KnoxLauncher)-[0-9.]+\.exe\z")).ToArray();
             if (entries.Length!=1 || entries[0].Length>64*1024*1024) throw new InvalidDataException("Invalid update package");
             string path=Path.Combine(directory,"KnoxLauncher.update.exe");
             entries[0].ExtractToFile(path,true);
